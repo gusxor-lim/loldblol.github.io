@@ -1,294 +1,154 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>아침 트레이딩 보고서 | loldblol.com</title>
+    <title>아침 보고서 | loldblol.com</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        trade: {
-                            bg: '#0a0e1a',
-                            card: '#111827',
-                            border: '#1f2937',
-                            green: '#10b981',
-                            red: '#ef4444',
-                            yellow: '#f59e0b',
-                            blue: '#3b82f6',
-                            text: '#e5e7eb',
-                            muted: '#6b7280'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            background: linear-gradient(135deg, #0a0e1a 0%, #111827 100%);
-            font-family: 'Inter', sans-serif;
-        }
-        .glass-card {
-            background: rgba(17, 24, 39, 0.8);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(75, 85, 99, 0.3);
-        }
-        .neon-border {
-            box-shadow: 0 0 10px rgba(59, 130, 246, 0.3), inset 0 0 10px rgba(59, 130, 246, 0.1);
-        }
-        .count-up {
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .ticker-wrap {
-            overflow: hidden;
-            white-space: nowrap;
-        }
-        .ticker {
-            display: inline-block;
-            animation: ticker 30s linear infinite;
-        }
-        @keyframes ticker {
-            0% { transform: translateX(100%); }
-            100% { transform: translateX(-100%); }
-        }
-        .pulse-dot {
-            animation: pulse 2s infinite;
-        }
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .glass-card { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+        .pulse-dot { animation: pulse 2s infinite; }
         @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(1.2); }
-        }
-        .gauge-container {
-            position: relative;
-            width: 200px;
-            height: 100px;
-        }
-        .gauge-fill {
-            transition: width 0.5s ease;
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
         }
     </style>
 </head>
-<body class="text-trade-text min-h-screen">
-    <!-- Header -->
-    <header class="border-b border-trade-border bg-trade-card/50 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div class="w-3 h-3 bg-trade-green rounded-full pulse-dot"></div>
-                <h1 class="text-2xl font-bold tracking-tight">
-                    <span class="text-trade-blue">MORNING</span> 
-                    <span class="text-trade-text">DASHBOARD</span>
-                </h1>
-            </div>
-            <div class="flex items-center gap-6 text-sm">
-                <div class="text-right">
-                    <p class="text-trade-muted text-xs">LAST UPDATE</p>
-                    <p id="last-update" class="font-mono text-trade-blue">2026-02-10 09:32:15</p>
-                </div>
-                <div class="text-right">
-                    <p class="text-trade-muted text-xs">MARKET STATUS</p>
-                    <p class="text-trade-green font-semibold">● OPEN</p>
-                </div>
+<body class="bg-gray-50 min-h-screen">
+    <!-- 헤더 -->
+    <header class="gradient-bg text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">📊 아침 보고서</h1>
+            <p class="text-lg opacity-90">2026년 02월 10일 22:30</p>
+            <div class="mt-4 inline-flex items-center bg-white/20 rounded-full px-4 py-2">
+                <span class="w-2 h-2 bg-green-400 rounded-full pulse-dot mr-2"></span>
+                <span class="text-sm">실시간 업데이트</span>
             </div>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
-        <!-- Kimchi Premium Section -->
-        <section class="glass-card rounded-xl p-6 neon-border">
-            <div class="flex items-center justify-between mb-4">
-                <h2 class="text-lg font-semibold flex items-center gap-2">
-                    <span class="text-yellow-500">🏆</span> 
-                    금 김치프리미엄
-                </h2>
-                <span class="px-3 py-1 rounded-full text-sm font-semibold bg-trade-green/20 text-trade-green border border-trade-green/30">
-                    매수 적기
-                </span>
+    <!-- 메인 컨텐츠 -->
+    <main class="container mx-auto px-4 py-8 -mt-8">
+        <!-- 금 시세 카드 -->
+        <section class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+            <div class="flex items-center mb-4">
+                <span class="text-3xl mr-3">🏆</span>
+                <h2 class="text-2xl font-bold text-gray-800">금 김치프리미엄</h2>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <!-- Gauge -->
-                <div class="md:col-span-1 flex flex-col items-center justify-center p-4 bg-trade-bg rounded-lg">
-                    <p class="text-trade-muted text-sm mb-2">프리미엄</p>
-                    <p class="text-4xl font-mono font-bold text-trade-green count-up" data-target="-0.53">
-                        -0.53%
-                    </p>
-                    <div class="w-full h-2 bg-gray-700 rounded-full mt-3 overflow-hidden">
-                        <div class="h-full bg-trade-green" style="width: 35%"></div>
-                    </div>
+                <div class="bg-blue-50 rounded-xl p-4">
+                    <p class="text-sm text-gray-600 mb-1">🇰🇷 한국 금 시세</p>
+                    <p class="text-2xl font-bold text-blue-600">231,530</p>
+                    <p class="text-sm text-gray-500">원/g</p>
                 </div>
                 
-                <!-- Prices -->
-                <div class="md:col-span-3 grid grid-cols-3 gap-4">
-                    <div class="p-4 bg-trade-bg rounded-lg">
-                        <p class="text-trade-muted text-xs mb-1">🇰🇷 한국 금 시세</p>
-                        <p class="text-2xl font-mono font-bold text-trade-blue count-up" data-target="231530">
-                            231,530
-                        </p>
-                        <p class="text-trade-muted text-xs">원/g</p>
-                    </div>
-                    <div class="p-4 bg-trade-bg rounded-lg">
-                        <p class="text-trade-muted text-xs mb-1">🌍 국제 금 시세</p>
-                        <p class="text-2xl font-mono font-bold text-trade-text count-up" data-target="234232">
-                            234,232
-                        </p>
-                        <p class="text-trade-muted text-xs">원/g</p>
-                    </div>
-                    <div class="p-4 bg-trade-bg rounded-lg">
-                        <p class="text-trade-muted text-xs mb-1">💵 환율</p>
-                        <p class="text-2xl font-mono font-bold text-yellow-500 count-up" data-target="1463">
-                            1,463
-                        </p>
-                        <p class="text-trade-muted text-xs">원/USD</p>
-                    </div>
+                <div class="bg-purple-50 rounded-xl p-4">
+                    <p class="text-sm text-gray-600 mb-1">🌍 국제 금 시세</p>
+                    <p class="text-2xl font-bold text-purple-600">234,232</p>
+                    <p class="text-sm text-gray-500">원/g</p>
+                </div>
+                
+                <div class="bg-blue-50 rounded-xl p-4">
+                    <p class="text-sm text-gray-600 mb-1">💰 김치프리미엄</p>
+                    <p class="text-2xl font-bold text-blue-600">-1.15%</p>
+                    <p class="text-sm text-gray-500">국내 저렴</p>
+                </div>
+                
+                <div class="bg-green-50 rounded-xl p-4">
+                    <p class="text-sm text-gray-600 mb-1">💵 환율</p>
+                    <p class="text-2xl font-bold text-green-600">1,463</p>
+                    <p class="text-sm text-gray-500">원/USD</p>
                 </div>
             </div>
         </section>
 
-        <!-- Chart Section -->
-        <section class="glass-card rounded-xl p-6">
-            <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
-                <span class="text-trade-blue">📈</span> 
-                김프 추세 (7일)
-            </h2>
-            <div class="h-64">
-                <canvas id="premiumChart"></canvas>
+        <!-- 미국 시장 분석 -->
+        <section class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+            <div class="flex items-center mb-4">
+                <span class="text-3xl mr-3">🇺🇸</span>
+                <h2 class="text-2xl font-bold text-gray-800">미국 주식 시장 분석</h2>
+            </div>
+            
+            <div class="prose max-w-none text-gray-700 leading-relaxed">
+                
+        <p class="mb-3">ETF 비교 분석 콘텐츠가 다수 등장하며 투자자들의 장기 포트폴리오 구성에 관심이 집중되고 있습니다. 특히 S&P 500(SPY) vs 기술주 중심 나스닥(QQQ) 비교가 주요 테마로 떠올랐습니다.</p>
+        <p class="mb-3"><strong>주목할 섹터:</strong> AI/기술주(애플, 퀄컴), 클린에너지(테슬라 태양광 확장), 로보틱스/자율주행</p>
+        <p><strong>시장 분위기:</strong> ⭐⭐⭐ 중립~긍정적 - 다우지수 5만 선 돌파 후 안정적인 흐름 유지 중</p>
+    
+            </div>
+            
+            <div class="mt-4 pt-4 border-t">
+                <h3 class="font-semibold text-gray-800 mb-2">주요 헤드라인</h3>
+                <ul class="space-y-2">
+                    <li class="text-gray-600">• [AAPL] Apple Inc. $AAPL is Ritholtz Wealth Management&#x27;s 6th Largest Position...</li>
+<li class="text-gray-600">• [AAPL] Keysight Technologies stock hits all-time high at 233.16 USD By Investing...</li>
+<li class="text-gray-600">• [AAPL] Apple Just Won 2026? The Brutal Truth About Apple Inc. And Its Stock...</li>
+<li class="text-gray-600">• [AAPL] Ferrari Officially Announces Luce EV with Teaser Images...</li>
+<li class="text-gray-600">• [AAPL] Apple Stock Price Today: Market Trends and Investor Focus...</li>
+
+                </ul>
             </div>
         </section>
 
-        <!-- News Ticker -->
-        <section class="glass-card rounded-xl p-4 overflow-hidden">
-            <div class="flex items-center gap-3 mb-3">
-                <span class="text-trade-blue text-lg">📰</span>
-                <h2 class="font-semibold">실시간 뉴스</h2>
+        <!-- 한국 시장 분석 -->
+        <section class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+            <div class="flex items-center mb-4">
+                <span class="text-3xl mr-3">🇰🇷</span>
+                <h2 class="text-2xl font-bold text-gray-800">한국 시장 관련 이슈</h2>
             </div>
-            <div class="ticker-wrap bg-trade-bg rounded-lg py-3">
-                <div class="ticker text-sm">
-                    <span class="text-trade-green mr-8">● GM, Lucid Motors 출신 전략 책임자 영입</span>
-                    <span class="text-trade-red mr-8">● Deutsche Bank: 투기적 신용 '사상 최대' 리스크 경고</span>
-                    <span class="text-trade-yellow mr-8">● Apple Lopez 합의금 지급 시작</span>
-                    <span class="text-trade-blue mr-8">● Keysight Technologies 사상 최고가 경신</span>
-                    <span class="text-trade-green mr-8">● Ferrari Luce EV 티저 이미지 공식 발표</span>
-                </div>
+            
+            <div class="prose max-w-none text-gray-700 leading-relaxed">
+                
+        <p class="mb-3">K-방산 관련주들이 중동 최대 방산전시회에서 수출 계약 기대감에 강한 모멘텀을 보이고 있습니다. HD현대일렉트릭은 분기 최고 실적에 9% 급등하며 전력 인프라 수혜주로 재조명받고 있습니다.</p>
+        <p class="mb-3">엔씨소프트의 '리니지 클래식'이 초반 흥행 돌풍을 일으키며 게임주들의 모멘텀에도 관심이 집중되고 있습니다. 오아시스마켓의 AI 무인결제 시스템 도입 소식은 유통/AI 융합 관련주들에 긍정적입니다.</p>
+        <p><strong>한국 시장 영향:</strong> 방산주와 전력 인프라 관련주들이 단기 모멘텀을 받을 것으로 보입니다.</p>
+    
+            </div>
+            
+            <div class="mt-4 pt-4 border-t">
+                <h3 class="font-semibold text-gray-800 mb-2">주요 뉴스</h3>
+                <ul class="space-y-2">
+                    <li class="text-gray-600">• K-방산, 중동 방산전시회서 수출 기대감</li>
+<li class="text-gray-600">• HD현대일렉트릭, 분기 최고 실적에 9% 급등</li>
+<li class="text-gray-600">• 엔씨 &#x27;리니지 클래식&#x27; 초반 흥행 돌풍</li>
+
+                </ul>
             </div>
         </section>
 
-        <!-- US Market Section -->
-        <section class="glass-card rounded-xl p-6">
-            <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
-                <span class="text-purple-500">🇺🇸</span> 
-                미국 주식 시장
-            </h2>
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-                <div class="p-4 bg-trade-bg rounded-lg text-center">
-                    <p class="text-trade-muted text-xs mb-1">SPY</p>
-                    <p class="text-xl font-mono font-bold text-trade-green">+1.2%</p>
-                </div>
-                <div class="p-4 bg-trade-bg rounded-lg text-center">
-                    <p class="text-trade-muted text-xs mb-1">QQQ</p>
-                    <p class="text-xl font-mono font-bold text-trade-green">+1.8%</p>
-                </div>
-                <div class="p-4 bg-trade-bg rounded-lg text-center">
-                    <p class="text-trade-muted text-xs mb-1">AAPL</p>
-                    <p class="text-xl font-mono font-bold text-trade-green">+0.9%</p>
-                </div>
-                <div class="p-4 bg-trade-bg rounded-lg text-center">
-                    <p class="text-trade-muted text-xs mb-1">TSLA</p>
-                    <p class="text-xl font-mono font-bold text-trade-red">-0.5%</p>
-                </div>
-                <div class="p-4 bg-trade-bg rounded-lg text-center">
-                    <p class="text-trade-muted text-xs mb-1">NVDA</p>
-                    <p class="text-xl font-mono font-bold text-trade-green">+2.1%</p>
-                </div>
+        <!-- 핵심 포인트 -->
+        <section class="gradient-bg rounded-2xl shadow-lg p-6 text-white">
+            <h2 class="text-2xl font-bold mb-4">💡 오늘의 핵심 포인트</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                
+        <div class="bg-white/20 rounded-xl p-4">
+            <span class="text-3xl">🥇</span>
+            <h3 class="font-bold mt-2">금 김프</h3>
+            <p class="text-sm opacity-90">-1.15%로 매수 적기 구간 진입</p>
+        </div>
+        <div class="bg-white/20 rounded-xl p-4">
+            <span class="text-3xl">📈</span>
+            <h3 class="font-bold mt-2">미국 시장</h3>
+            <p class="text-sm opacity-90">ETF 자금 유입 지속, 기술주 강세</p>
+        </div>
+        <div class="bg-white/20 rounded-xl p-4">
+            <span class="text-3xl">🇰🇷</span>
+            <h3 class="font-bold mt-2">K-방산</h3>
+            <p class="text-sm opacity-90">중동 수출 기대감으로 단기 모멘텀</p>
+        </div>
+    
             </div>
         </section>
-
-        <!-- Footer -->
-        <footer class="text-center text-trade-muted text-sm py-4">
-            <p>Powered by OpenClaw 🤖 | loldblol.com</p>
-            <p class="mt-1">Next update: 09:35:00</p>
-        </footer>
     </main>
 
-    <script>
-        // Chart.js for premium trend
-        const ctx = document.getElementById('premiumChart').getContext('2d');
-        new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: ['2/4', '2/5', '2/6', '2/7', '2/8', '2/9', '2/10'],
-                datasets: [{
-                    label: '김프 (%)',
-                    data: [1.2, 0.8, 0.3, -0.2, -0.5, -0.6, -0.53],
-                    borderColor: '#10b981',
-                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
-                    borderWidth: 2,
-                    fill: true,
-                    tension: 0.4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false }
-                },
-                scales: {
-                    y: {
-                        grid: { color: 'rgba(75, 85, 99, 0.2)' },
-                        ticks: { color: '#9ca3af' }
-                    },
-                    x: {
-                        grid: { display: false },
-                        ticks: { color: '#9ca3af' }
-                    }
-                }
-            }
-        });
-
-        // Count up animation
-        document.querySelectorAll('.count-up').forEach(el => {
-            const target = parseFloat(el.dataset.target);
-            const duration = 1500;
-            const start = performance.now();
-            
-            function update(currentTime) {
-                const elapsed = currentTime - start;
-                const progress = Math.min(elapsed / duration, 1);
-                const easeProgress = 1 - Math.pow(1 - progress, 3);
-                const current = target * easeProgress;
-                
-                if (Number.isInteger(target)) {
-                    el.textContent = Math.floor(current).toLocaleString();
-                } else {
-                    el.textContent = current.toFixed(2) + '%';
-                }
-                
-                if (progress < 1) {
-                    requestAnimationFrame(update);
-                }
-            }
-            
-            requestAnimationFrame(update);
-        });
-
-        // Update time
-        function updateTime() {
-            const now = new Date();
-            const timeStr = now.toISOString().slice(0, 19).replace('T', ' ');
-            document.getElementById('last-update').textContent = timeStr;
-        }
-        updateTime();
-        setInterval(updateTime, 1000);
-    </script>
+    <!-- 푸터 -->
+    <footer class="text-center py-8 text-gray-500">
+        <p>Powered by OpenClaw 🤖 | loldblol.com</p>
+        <p class="text-sm mt-2">마지막 업데이트: 2026-02-10 22:30:13</p>
+    </footer>
 </body>
 </html>
